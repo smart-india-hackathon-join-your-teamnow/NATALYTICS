@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login/NATA</title>
+  <style>
+    *{
+      margin: 0;
+      padding:0;
+      font-family: sans-serif;
+      box-sizing: border-box;
+    }
+    @font-face {
+      font-family: 'ExpletusSans[wght]';
+      src: url('font/ExpletusSans[wght].ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Fredoka-Medium';
+      src: url('font/Fredoka-Medium.ttf') format('truetype');
+    }
+    html, body{
+      height: 100%;
+      width:100%;
+      
+      
+    }
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+
+    
+
+    .hero{
+      height: 100vh;
+      width: 100vw;
+      background-image: url("images/loginbg.png");
+      background-position: center;
+      background-size: cover;
+      position: relative;
+      background-repeat: no-repeat;
+      
+
+    }
+
+    
+    .split-text-container {
+
+      
+      display: flex;
+      font-size: 5rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .text-part {
+        display: inline-block;
+        position: relative;
+        transform: translateX(0);
+        animation-duration: 1.5s;
+        animation-timing-function: ease-out;
+        animation-fill-mode: forwards;
+        /* font-family:'ExpletusSans[wght]'; */
+        font-family:'Fredoka-Medium'
+        
+    }
+
+    .text-part.left {
+      transform: translateX(-200%);
+      animation-name: slide-in-left;
+      background: linear-gradient(to right,  #a7f3d0, #93c5fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+
+    .text-part.right {
+      transform: translateX(200%);
+      animation-name: slide-in-right;
+      background: linear-gradient(to left,  #a7f3d0, #93c5fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .navbar{
+      width: 100%;
+      height:15%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 20px 30px;
+      
+    }
+    button{
+      position: relative;
+      
+      font-size: large;
+      padding: 1em 2em;
+      background-color: #000000;
+      color: #f0f0f0;
+      border-radius: 1000px;
+      font-family: 'ExpletusSans[wght]';
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 2px solid #9ddce6;
+      
+      
+      
+    }
+    button::after{
+      content: '';
+      position: absolute;
+      height: 100%;
+      width: 100%;
+      border-radius: 1000px;
+      background-image: linear-gradient( to bottom right, #a7f3d0, #93c5fd);
+      z-index: -1;
+      }
+      button:hover{
+        z-index:0;
+        box-shadow: 40px 0px 100px #a7f3d055,-40px 0px 100px #93c4fd90;
+        border: 1px solid black;
+        color: #000000;
+        font-family: 'ExpletusSans[wght]';
+      }
+    
+
+    @keyframes slide-in-left {
+        0% {
+            transform: translateX(-200%);
+        }
+        100% {
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes slide-in-right {
+        0% {
+            transform: translateX(200%);
+        }
+        100% {
+            transform: translateX(0);
+        }
+    }
+
+
+    
+
+    .Rotatetext {
+        position: relative;
+        top: 140px;
+        font-size: 100px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        
+    }
+
+    .Rotating{
+        display: inline-block;
+        vertical-align: middle;
+        margin: 0;
+        position: relative;
+        height: 1em;
+        top:120px;
+        left:-750px;
+        font-size: 100px;
+        font-family: 'Fredoka-Medium';
+        
+        }
+
+    .word {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: auto;
+        opacity: 0;
+        white-space: nowrap;
+    }
+
+    .letter {
+        display: inline-block;
+        position: relative;
+        transform: translateZ(25px);
+        transform-origin: 50% 50% 25px;
+    }
+
+    .letter.out {
+        transform: rotateX(90deg);
+        transition: transform 0.32s cubic-bezier(0.55, 0.055, 0.675, 0.19);
+    }
+
+    .letter.behind {
+        transform: rotateX(-90deg);
+    }
+
+    .letter.in {
+        transform: rotateX(0deg);
+        transition: transform 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .wisteria {
+        color: #A6F1d2;
+        
+    }
+
+    .belize {
+        color: #a0e5dd;
+    }
+
+    .pomegranate {
+        color: #9ddbe7;
+    }
+
+    .green {
+        color: #99d2f1;
+    }
+
+    .midnight {
+        color: #94c6fc;
+    }
+    .content{
+        color: #fbfcfd;
+        font-family: 'Fredoka-Medium';
+        
+        
+    }
+    .welcoming{
+        font-size: 45px;
+        position: relative;
+        top:170px;
+        left:20px;
+        font-family: 'ExpletusSans[wght]';
+
+
+    }
+    
+
+
+
+
+    /*responsive design*/
+
+
+    @media (max-width: 2360px){
+        .split-text-container{
+            font-size: 8rem;
+            position: relative;
+            top:60px;
+            left:40px;
+        }
+        .button{
+            padding: 0.5em 1em;
+            font-size: 2rem;
+            position: relative;
+            right:60px;
+            top:95px;
+
+        }
+    }
+
+    @media (max-width: 1485px){
+        .split-text-container{
+            font-size: 5rem;
+            position: relative;
+            top:40px;
+            left:20px;
+        }
+        .button{
+            padding: 1em 2em;
+            font-size: large;
+            position: relative;
+            right:39px;
+            top:50px;
+
+        }
+    }
+
+
+    @media (max-width: 1024px) {
+        .split-text-container {
+            font-size: 4.5rem;
+        }
+
+        .button {
+            padding: 1em 2em;
+            font-size: medium;
+        }
+    }
+
+    @media (max-width: 780px) {
+      
+
+        .split-text-container {
+            font-size: 4rem;
+        }
+
+        .button {
+        
+            padding: 0.8em 1.8em;
+            font-size: medium;
+            position: relative;
+            top:52px;
+
+        }
+    }
+
+    @media (max-width: 600px) {
+        
+        .split-text-container {
+            font-size: 4rem;
+            flex-direction: column;
+            
+        }
+
+        .button {
+            padding: 0.8em 1.8em; 
+            font-size: medium;
+            position: relative;
+            top:500px;
+
+
+        }
+    }
+    
+
+    
+
+
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="navbar">
+      <div class="split-text-container">
+        <h5>
+        <span class="text-part left">NATA</span>
+        <span class="text-part right">LYTICS</span>
+        </h5>
+      </div>
+      <button class="button" type="button">Login/Sign Up</button>
+    </div>
+    <div class="content">
+        <h2 class="welcoming">Welcome to our</h2>
+        
+        <div class="Rotatetext">
+            <h2 style="font-family:'ExpletusSans[wght]'">Best Exam</h2>
+            <br>
+            <span class="Rotating">
+                <span class="word wisteria">portal</span>
+                <span class="word belize">partner</span>
+                <span class="word pomegranate">friend</span>
+                <span class="word green">companion</span>
+                <span class="word midnight">buddy</span>
+            </span>
+        </div>
+
+    </div>
+  </div>
+
+
+
+  <script>
+    var words = document.getElementsByClassName('word');
+    var wordArray = [];
+    var currentWord = 0;
+
+    words[currentWord].style.opacity = 1;
+    for (var i = 0; i < words.length; i++) {
+    splitLetters(words[i]);
+    }
+
+    function changeWord() {
+    var cw = wordArray[currentWord];
+    var nw = currentWord == words.length-1 ? wordArray[0] : wordArray[currentWord+1];
+    for (var i = 0; i < cw.length; i++) {
+        animateLetterOut(cw, i);
+    }
+    
+    for (var i = 0; i < nw.length; i++) {
+        nw[i].className = 'letter behind';
+        nw[0].parentElement.style.opacity = 1;
+        animateLetterIn(nw, i);
+    }
+    
+    currentWord = (currentWord == wordArray.length-1) ? 0 : currentWord+1;
+    }
+
+    function animateLetterOut(cw, i) {
+    setTimeout(function() {
+        cw[i].className = 'letter out';
+    }, i*80);
+    }
+
+    function animateLetterIn(nw, i) {
+    setTimeout(function() {
+        nw[i].className = 'letter in';
+    }, 340+(i*80));
+    }
+
+    function splitLetters(word) {
+    var content = word.innerHTML;
+    word.innerHTML = '';
+    var letters = [];
+    for (var i = 0; i < content.length; i++) {
+        var letter = document.createElement('span');
+        letter.className = 'letter';
+        letter.innerHTML = content.charAt(i);
+        
+        word.appendChild(letter);
+        letters.push(letter);
+    }
+    
+    wordArray.push(letters);
+    }
+
+    changeWord();
+    setInterval(changeWord, 4000);
+
+
+
+  </script>
+
+
+</body>
+
+
+</html>
+

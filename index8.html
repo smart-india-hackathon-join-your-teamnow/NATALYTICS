@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <title>Login/NATA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+            box-sizing: border-box;
+        }
+
+        @font-face {
+            font-family: 'ExpletusSans[wght]';
+            src: url('font/ExpletusSans[wght].ttf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'Sansation-Light';
+            src: url('font/Sansation-Light.ttf') format('truetype');
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+
+
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+
+
+
+        .hero {
+            height: 100vh;
+            width: 100vw;
+            background-image: url("images/piyushbg.png");
+            background-position: center;
+            background-size: cover;
+            position: relative;
+            background-repeat: no-repeat;
+
+
+        }
+
+
+        .split-text-container {
+
+
+            display: flex;
+            font-size: 5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #fff;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .text-part {
+            display: inline-block;
+            position: relative;
+            transform: translateX(0);
+            animation-duration: 1.5s;
+            animation-timing-function: ease-out;
+            animation-fill-mode: forwards;
+            /* font-family:'ExpletusSans[wght]'; */
+            font-family: 'Sansation-Light'
+
+        }
+
+        .text-part.left {
+            transform: translateX(-200%);
+            animation-name: slide-in-left;
+            background: white
+                /*linear-gradient(to right,  #a7f3d0, #93c5fd); */
+            ;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+
+        .text-part.right {
+            transform: translateX(200%);
+            animation-name: slide-in-right;
+            background: white
+                /* linear-gradient(to left,  #a7f3d0, #93c5fd); */
+            ;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .navbar {
+            width: 100%;
+            height: 15%;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            padding: 20px 30px;
+
+        }
+
+        .buttonTS {
+            position: relative;
+
+            font-size: large;
+            padding: 1em 2em;
+            background-color: #091821;
+            color: #f0f0f0;
+            border-radius: 1000px;
+            font-family: 'ExpletusSans[wght]';
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #9ddce6;
+
+
+
+        }
+
+        .buttonTS:hover {
+            z-index: 0;
+            box-shadow: 8px 8px 8px #000000;
+            border: 1px solid black;
+            color: #fff;
+            font-family: 'ExpletusSans[wght]';
+            background-color: #297590;
+        }
+
+
+        @keyframes slide-in-left {
+            0% {
+                transform: translateX(-200%);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slide-in-right {
+            0% {
+                transform: translateX(200%);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+
+
+
+        .Rotatetext {
+            position: relative;
+            top: 150px;
+            font-size: 90px;
+            display: flex;
+            left: 15px;
+            align-items: center;
+            gap: 10px;
+
+        }
+
+        .Rotating {
+            display: inline-block;
+            vertical-align: middle;
+            margin: 0;
+            position: relative;
+            height: 1em;
+            top: 75px;
+            left: -535px;
+            font-size: 50px;
+
+
+        }
+
+        .word {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: auto;
+            opacity: 0;
+            white-space: nowrap;
+        }
+
+        .letter {
+            display: inline-block;
+            position: relative;
+            transform: translateZ(25px);
+            transform-origin: 50% 50% 25px;
+        }
+
+        .letter.out {
+            transform: rotateX(90deg);
+            transition: transform 0.32s cubic-bezier(0.55, 0.055, 0.675, 0.19);
+        }
+
+        .letter.behind {
+            transform: rotateX(-90deg);
+        }
+
+        .letter.in {
+            transform: rotateX(0deg);
+            transition: transform 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .wisteria {
+            color: #A6F1d2;
+
+        }
+
+        .belize {
+            color: #a0e5dd;
+        }
+
+        .pomegranate {
+            color: #9ddbe7;
+        }
+
+        .green {
+            color: #99d2f1;
+        }
+
+        .midnight {
+            color: #94c6fc;
+        }
+
+        .content {
+            color: #fbfcfd;
+            /* font-family: 'Sansation-Light'; */
+
+
+        }
+
+        .welcoming {
+            font-size: 30px;
+            position: relative;
+            top: 170px;
+            left: 20px;
+            font-family: 'ExpletusSans[wght]';
+
+
+        }
+
+
+
+
+
+        /*responsive design*/
+
+
+        @media (max-width: 2360px) {
+            .split-text-container {
+                font-size: 8rem;
+                position: relative;
+                top: 60px;
+                left: 40px;
+            }
+
+            .buttonTS {
+                padding: 0.5em 1em;
+                font-size: 2rem;
+                position: relative;
+                right: 60px;
+                top: 95px;
+
+            }
+        }
+
+        @media (max-width: 1485px) {
+            .split-text-container {
+                font-size: 5rem;
+                position: relative;
+                top: 40px;
+                left: 20px;
+            }
+
+            .buttonTS {
+                padding: 1em 2em;
+                font-size: large;
+                position: relative;
+                right: 39px;
+                top: 50px;
+
+            }
+        }
+
+
+        @media (max-width: 1024px) {
+            .split-text-container {
+                font-size: 4.5rem;
+            }
+
+            .buttonTS {
+                padding: 1em 2em;
+                font-size: medium;
+            }
+        }
+
+        @media (max-width: 780px) {
+
+
+            .split-text-container {
+                font-size: 4rem;
+            }
+
+            .buttonTS {
+
+                padding: 0.8em 1.8em;
+                font-size: medium;
+                position: relative;
+                top: 52px;
+
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .split-text-container {
+                font-size: 4rem;
+                flex-direction: column;
+
+            }
+
+            .buttonTS {
+                padding: 0.8em 1.8em;
+                font-size: medium;
+                position: relative;
+                top: 500px;
+
+
+            }
+        }
+
+        a {
+            text-decoration: none
+        }
+
+
+
+        /* css for login pop up */
+
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+        body {
+            background-color: #c9d6ff;
+            background: linear-gradient(to right, #e2e2e2, #c9d6ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: #fff;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
+            position: relative;
+            overflow: hidden;
+            width: 768px;
+            max-width: 100%;
+            min-height: 480px;
+        }
+
+        .container p {
+            font-size: 14px;
+            line-height: 20px;
+            letter-spacing: 0.3px;
+            margin: 20px 0;
+        }
+
+        .container span {
+            font-size: 12px;
+        }
+
+        .container a {
+            color: #333;
+            font-size: 13px;
+            text-decoration: none;
+            margin: 15px 0 10px;
+        }
+
+        .container button {
+            background-color: #93c5fd;
+            color: #fff;
+            font-size: 12px;
+            padding: 10px 45px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .container button.hidden {
+            background-color: transparent;
+            border-color: #fff;
+        }
+
+        .container form {
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 0 40px;
+            height: 100%;
+        }
+
+        .container input {
+            background-color: #eee;
+            border: none;
+            margin: 8px 0;
+            padding: 10px 15px;
+            font-size: 13px;
+            border-radius: 8px;
+            width: 100%;
+            outline: none;
+        }
+
+        .form-container {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            transition: all 0.6s ease-in-out;
+        }
+
+        .sign-in {
+            left: 0;
+            width: 50%;
+            z-index: 2;
+        }
+
+        .container.active .sign-in {
+            transform: translateX(100%);
+        }
+
+        .sign-up {
+            left: 0;
+            width: 50%;
+            opacity: 0;
+            z-index: 1;
+        }
+
+        .container.active .sign-up {
+            transform: translateX(100%);
+            opacity: 1;
+            z-index: 5;
+            animation: move 0.6s;
+        }
+
+        @keyframes move {
+
+            0%,
+            49.99% {
+                opacity: 0;
+                z-index: 1;
+            }
+
+            50%,
+            100% {
+                opacity: 1;
+                z-index: 5;
+            }
+        }
+
+        .social-icons {
+            margin: 20px 0;
+        }
+
+        .social-icons a {
+            border: 1px solid #ccc;
+            border-radius: 20%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 3px;
+            width: 40px;
+            height: 40px;
+        }
+
+        .toggle-container {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+            transition: all 0.6s ease-in-out;
+            border-radius: 150px 0 0 100px;
+            z-index: 1000;
+        }
+
+        .container.active .toggle-container {
+            transform: translateX(-100%);
+            border-radius: 0 150px 100px 0;
+        }
+
+        .toggle {
+
+            height: 100%;
+            background: linear-gradient(to right, #64907c, #547090);
+            color: #fff;
+            position: relative;
+            left: -100%;
+            height: 100%;
+            width: 200%;
+            transform: translateX(0);
+            transition: all 0.6s ease-in-out;
+        }
+
+        .container.active .toggle {
+            transform: translateX(50%);
+        }
+
+        .toggle-panel {
+            position: absolute;
+            width: 50%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 0 30px;
+            text-align: center;
+            top: 0;
+            transform: translateX(0);
+            transition: all 0.6s ease-in-out;
+        }
+
+        .toggle-left {
+            transform: translateX(-200%);
+        }
+
+        .container.active .toggle-left {
+            transform: translateX(0);
+        }
+
+        .toggle-right {
+            right: 0;
+            transform: translateX(0);
+        }
+
+        .container.active .toggle-right {
+            transform: translateX(200%);
+        }
+
+        /* ✳️ Added popup overlay */
+        #loginOverlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 100vw;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        /* Common button base */
+        .close-button {
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: transparent;
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            z-index: 10001;
+
+        }
+
+
+        /* 1. Classic Rotating X */
+        .classic-x {
+            width: 52px;
+            height: 52px;
+            transition: transform 0.3s ease;
+
+            border-radius: 50%;
+            border: transparent;
+
+
+
+        }
+
+        .classic-x span {
+            position: absolute;
+            width: 35px;
+            height: 4px;
+            background: #7bb39a;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+
+
+        }
+
+
+        .classic-x span:first-child {
+            transform: rotate(45deg);
+        }
+
+        .classic-x span:last-child {
+            transform: rotate(-45deg);
+        }
+
+        .classic-x:hover {
+            transform: rotate(90deg);
+            box-shadow: 4px -4px 10px rgb(41, 50, 62);
+        }
+
+        .classic-x:hover span {
+            background: #6484aa;
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hero">
+        <div class="navbar">
+            <div class="split-text-container">
+                <h5>
+                    <span class="text-part left">NATALYTICS</span>
+                    <span class="text-part right"></span>
+                </h5>
+            </div>
+            <button class="buttonTS" id="loginBtn" type="button">Login/Sign Up</button>
+        </div>
+
+        <div class="content">
+            <h2 class="welcoming">Welcome to our</h2>
+            <div class="Rotatetext">
+                <h3 style="font-family:'ExpletusSans[wght]'">Best Exam</h3>
+                <br />
+                <span class="Rotating">
+                    <span class="word wisteria">portal</span>
+                    <span class="word belize">partner</span>
+                    <span class="word pomegranate">friend</span>
+                    <span class="word green">companion</span>
+                    <span class="word midnight">buddy</span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="loginOverlay">
+        <button class="close-button classic-x" id="closePopup">
+            <span></span>
+            <span></span>
+        </button>
+        <div onclick="event.stopPropagation()">
+            <div class="container" id="container">
+
+                <div class="form-container sign-up">
+                    <form>
+                        <h1>Create Account</h1>
+                        <div class="social-icons">
+                            <a href="javascript:void(0);" class="icon" id="googleSignUpBtn"><i
+                                    class="fa-brands fa-google-plus-g"></i></a>
+                            <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
+                            <a href="#" class="icon"><i class="fa-solid fa-phone"></i></a>
+                        </div>
+                        <span>or use your email for registeration</span>
+                        <input type="text" placeholder="Name" />
+                        <input type="email" placeholder="Email" />
+                        <input type="password" placeholder="Password" />
+                        <button>Sign Up</button>
+                    </form>
+                </div>
+
+                <div class="form-container sign-in">
+                    <form>
+                        <h1>Sign In</h1>
+                        <div class="social-icons">
+                            <a href="javascript:void(0);" class="icon" id="googleSignInBtn"><i
+                                    class="fa-brands fa-google-plus-g"></i></a>
+                            <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
+                            <a href="#" class="icon"><i class="fa-solid fa-phone"></i></a>
+                        </div>
+                        <span>or use your email password</span>
+                        <input type="email" placeholder="Email" />
+                        <input type="password" placeholder="Password" />
+                        <a href="#" id="forgotpasswordlink">Forgot Your Password?</a>
+                        <button>Sign In</button>
+                    </form>
+                </div>
+
+                <div class="toggle-container">
+                    <div class="toggle">
+                        <div class="toggle-panel toggle-left">
+                            <h1>Welcome Back!</h1>
+                            <p>Enter your personal details to use all of site features</p>
+                            <button class="hidden" id="login">Sign In</button>
+                        </div>
+                        <div class="toggle-panel toggle-right">
+                            <h1>Hello, Friend!</h1>
+                            <p>Register with your personal details to use all of site features</p>
+                            <button class="hidden" id="register">Sign Up</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-analytics.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBbIttlfqo4HAaSp3WnqIB9yYoS8ZRw30s",
+            authDomain: "natalytics-30644.firebaseapp.com",
+            projectId: "natalytics-30644",
+            storageBucket: "natalytics-30644.firebasestorage.app",
+            messagingSenderId: "1042331611406",
+            appId: "1:1042331611406:web:7cd44348dd09f9e5eaa75f",
+            measurementId: "G-P10X8W1FYR"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const auth = getAuth();
+        const provider = new GoogleAuthProvider();
+
+        // Google sign-in/sign-up for both Sign In and Sign Up
+        function handleGoogleAuth() {
+            signInWithPopup(auth, provider)
+                .then((result) => {
+                    // Check if user is new
+                    const isNewUser = result._tokenResponse && result._tokenResponse.isNewUser;
+                    document.getElementById("loginOverlay").style.display = "none";
+                    if (isNewUser) {
+                        alert("Account created with Google successfully!");
+                        // Optionally, store user info in your database here
+                    } else {
+                        alert("Signed in with Google successfully!");
+                    }
+                    window.location.href = "index.html"; // Change this URL to your desired page
+                })
+                .catch((error) => {
+                    alert("Google Authentication Error: " + error.message);
+                });
+        }
+
+        document.getElementById("googleSignInBtn").addEventListener("click", (e) => {
+            e.preventDefault();
+            handleGoogleAuth();
+        });
+
+        document.getElementById("googleSignUpBtn").addEventListener("click", (e) => {
+            e.preventDefault();
+            handleGoogleAuth();
+        });
+
+        // Sign Up
+        const signUpForm = document.querySelector(".sign-up form");
+        signUpForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const email = signUpForm.querySelector('input[type="email"]').value;
+            const password = signUpForm.querySelector('input[type="password"]').value;
+
+            createUserWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    alert("Account created successfully!");
+                    signUpForm.reset();
+                })
+                .catch((error) => {
+                    alert("Sign up error: " + error.message);
+                });
+        });
+
+        // Sign In
+        const signInForm = document.querySelector(".sign-in form");
+        signInForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const email = signInForm.querySelector('input[type="email"]').value;
+            const password = signInForm.querySelector('input[type="password"]').value;
+
+            signInWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    alert("Signed in successfully!");
+                    signInForm.reset();
+                    document.getElementById("loginOverlay").style.display = "none";
+                    // ✅ Redirect after login
+                    window.location.href = "index.html"; // Change this URL to your desired page
+                })
+                .catch((error) => {
+                    alert("Sign in error: " + error.message);
+                });
+        });
+
+
+        // Forgot Password
+        document.getElementById("forgotpasswordlink").addEventListener("click", (e) => {
+            e.preventDefault();
+            const email = signInForm.querySelector('input[type="email"]').value;
+            if (!email) {
+                alert("Please enter your email to reset password.");
+                return;
+            }
+
+            sendPasswordResetEmail(auth, email)
+                .then(() => {
+                    alert("Password reset link sent to your email.");
+                })
+                .catch((error) => {
+                    alert("Password reset error: " + error.message);
+                });
+        });
+        const container = document.getElementById("container");
+        const registerBtn = document.getElementById("register");
+        const loginBtn = document.getElementById("login");
+
+        registerBtn.addEventListener("click", () => container.classList.add("active"));
+        loginBtn.addEventListener("click", () => container.classList.remove("active"));
+
+        // Popup show/hide
+        document.getElementById("loginBtn").addEventListener("click", () => {
+            document.getElementById("loginOverlay").style.display = "flex";
+        });
+
+        document.getElementById("closePopup").addEventListener("click", () => {
+            document.getElementById("loginOverlay").style.display = "none";
+            container.classList.remove("active");
+        });
+
+        // Word rotate animation
+        var words = document.getElementsByClassName("word");
+        var wordArray = [];
+        var currentWord = 0;
+
+        words[currentWord].style.opacity = 1;
+        for (var i = 0; i < words.length; i++) {
+            splitLetters(words[i]);
+        }
+
+        function changeWord() {
+            var cw = wordArray[currentWord];
+            var nw = currentWord == words.length - 1 ? wordArray[0] : wordArray[currentWord + 1];
+            for (var i = 0; i < cw.length; i++) {
+                animateLetterOut(cw, i);
+            }
+
+            for (var i = 0; i < nw.length; i++) {
+                nw[i].className = "letter behind";
+                nw[0].parentElement.style.opacity = 1;
+                animateLetterIn(nw, i);
+            }
+
+            currentWord = currentWord == wordArray.length - 1 ? 0 : currentWord + 1;
+        }
+
+        function animateLetterOut(cw, i) {
+            setTimeout(() => {
+                cw[i].className = "letter out";
+            }, i * 80);
+        }
+
+        function animateLetterIn(nw, i) {
+            setTimeout(() => {
+                nw[i].className = "letter in";
+            }, 340 + i * 80);
+        }
+
+        function splitLetters(word) {
+            var content = word.innerHTML;
+            word.innerHTML = "";
+            var letters = [];
+            for (var i = 0; i < content.length; i++) {
+                var letter = document.createElement("span");
+                letter.className = "letter";
+                letter.innerHTML = content.charAt(i);
+                word.appendChild(letter);
+                letters.push(letter);
+            }
+            wordArray.push(letters);
+        }
+
+        changeWord();
+        setInterval(changeWord, 4000);
+    </script>
+
+
+
+
+
+
+
+
+</body>
+
+</html>
